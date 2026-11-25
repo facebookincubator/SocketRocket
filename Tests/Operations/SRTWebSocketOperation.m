@@ -27,7 +27,7 @@
 @synthesize isExecuting = _isExecuting;
 @synthesize error = _error;
 
-- (instancetype)initWithURL:(NSURL *)URL;
+- (instancetype)initWithURL:(NSURL *)URL
 {
     self = [super init];
     if (self) {
@@ -38,12 +38,12 @@
     return self;
 }
 
-- (BOOL)isConcurrent;
+- (BOOL)isConcurrent
 {
     return YES;
 }
 
-- (void)start;
+- (void)start
 {
     dispatch_async(dispatch_get_main_queue(), ^{
         SRWebSocket *socket  = [[SRWebSocket alloc] initWithURLRequest:[NSURLRequest requestWithURL:self->_url]];
@@ -54,7 +54,7 @@
     self.isExecuting = YES;
 }
 
-- (void)webSocket:(SRWebSocket *)webSocket didCloseWithCode:(NSInteger)code reason:(NSString *)reason wasClean:(BOOL)wasClean;
+- (void)webSocket:(SRWebSocket *)webSocket didCloseWithCode:(NSInteger)code reason:(NSString *)reason wasClean:(BOOL)wasClean
 {
     [self willChangeValueForKey:@"isExecuting"];
     [self willChangeValueForKey:@"isFinished"];
@@ -66,7 +66,7 @@
     _webSocket = nil;
 }
 
-- (void)webSocket:(SRWebSocket *)webSocket didFailWithError:(NSError *)error;
+- (void)webSocket:(SRWebSocket *)webSocket didFailWithError:(NSError *)error
 {
     _error = error;
     [self willChangeValueForKey:@"isExecuting"];

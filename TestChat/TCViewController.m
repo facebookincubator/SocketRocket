@@ -52,7 +52,7 @@
 #pragma mark - View
 ///--------------------------------------
 
-- (void)viewDidLoad;
+- (void)viewDidLoad
 {
     [super viewDidLoad];
 
@@ -97,7 +97,7 @@
     [_webSocket open];
 }
 
-- (void)sendPing:(id)sender;
+- (void)sendPing:(id)sender
 {
     [_webSocket sendPing:nil error:NULL];
 }
@@ -140,13 +140,13 @@
 #pragma mark - SRWebSocketDelegate
 ///--------------------------------------
 
-- (void)webSocketDidOpen:(SRWebSocket *)webSocket;
+- (void)webSocketDidOpen:(SRWebSocket *)webSocket
 {
     NSLog(@"Websocket Connected");
     self.title = @"Connected!";
 }
 
-- (void)webSocket:(SRWebSocket *)webSocket didFailWithError:(NSError *)error;
+- (void)webSocket:(SRWebSocket *)webSocket didFailWithError:(NSError *)error
 {
     NSLog(@":( Websocket Failed With Error %@", error);
 
@@ -160,14 +160,14 @@
     [self _addMessage:[[TCMessage alloc] initWithMessage:string incoming:YES]];
 }
 
-- (void)webSocket:(SRWebSocket *)webSocket didCloseWithCode:(NSInteger)code reason:(NSString *)reason wasClean:(BOOL)wasClean;
+- (void)webSocket:(SRWebSocket *)webSocket didCloseWithCode:(NSInteger)code reason:(NSString *)reason wasClean:(BOOL)wasClean
 {
     NSLog(@"WebSocket closed");
     self.title = @"Connection Closed! (see logs)";
     _webSocket = nil;
 }
 
-- (void)webSocket:(SRWebSocket *)webSocket didReceivePong:(NSData *)pongPayload;
+- (void)webSocket:(SRWebSocket *)webSocket didReceivePong:(NSData *)pongPayload
 {
     NSLog(@"WebSocket received pong");
 }

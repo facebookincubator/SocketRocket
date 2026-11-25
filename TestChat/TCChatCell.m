@@ -23,7 +23,7 @@
     return self;
 }
 
-- (CGSize)sizeThatFits:(CGSize)size;
+- (CGSize)sizeThatFits:(CGSize)size
 {
     CGSize textViewSize = _textView.bounds.size;
     CGSize fitTextViewSize = CGSizeMake(textViewSize.width, size.height);
