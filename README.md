@@ -8,12 +8,11 @@
 
 [![Build Status][build-status-svg]][build-status-link]
 
-A conforming WebSocket ([RFC 6455](https://tools.ietf.org/html/rfc6455>)) client library for iOS, macOS, tvOS and visionOS.
+A conforming WebSocket ([RFC 6455](https://www.rfc-editor.org/rfc/rfc6455)) client library for iOS, macOS, tvOS and visionOS.
 
 Test results for SocketRocket [here](http://facebook.github.io/SocketRocket/results/).
-You can compare to what modern browsers look like [here](http://autobahn.ws/testsuite/reports/clients/index.html).
 
-SocketRocket currently conforms to all core ~300 of [Autobahn](http://autobahn.ws/testsuite/>)'s fuzzing tests 
+SocketRocket currently conforms to all core ~300 of Autobahn's [fuzzing tests](#testing)
 (aside from two UTF-8 ones where it is merely *non-strict* tests 6.4.2 and 6.4.4).
 
 ## Features/Design
@@ -188,7 +187,7 @@ SocketRocket has been used with the following libraries:
 
 - [Tornado](https://github.com/tornadoweb/tornado)
 - Go's [WebSocket package](https://godoc.org/golang.org/x/net/websocket) or Gorilla's [version](http://www.gorillatoolkit.org/pkg/websocket).
-- [Autobahn](http://autobahn.ws/testsuite/) (using its fuzzing client).
+- Autobahn (using its fuzzing client).
 
 The Tornado one is dirt simple and works like a charm. 
 ([IPython notebook](http://ipython.org/ipython-doc/dev/interactive/htmlnotebook.html) uses it too).
